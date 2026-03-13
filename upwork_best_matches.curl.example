@@ -1,0 +1,6 @@
+curl 'https://www.upwork.com/api/graphql/v1?alias=bestMatchJobsFeed.retrieve' \
+  -H 'accept: */*' \
+  -H 'content-type: application/json' \
+  -H 'authorization: bearer REPLACE_ME' \
+  -b 'REPLACE_ME_COOKIES' \
+  --data-raw '{"query":"... copied from browser ...","variables":{"fromTime":0,"toTime":30}}'

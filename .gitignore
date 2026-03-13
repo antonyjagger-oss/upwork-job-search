@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# Local auth / browser session material
+upwork_best_matches.curl
+
+# Optional local notes/state
+*.local.*
+applied_jobs.json
+
