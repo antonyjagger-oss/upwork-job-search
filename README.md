@@ -35,10 +35,23 @@ No external Python packages are required.
 This tool does **not** ship with any Upwork credentials.
 
 1. Log into Upwork in your browser.
-2. Open DevTools > Network.
-3. Find the request named `bestMatchJobsFeed.retrieve`.
-4. Copy it as **cURL (bash)**.
-5. Paste it into `upwork_best_matches.curl` in this folder.
+2. Open the **Best Matches** page:
+   - `https://www.upwork.com/nx/find-work/best-matches`
+3. Open browser developer tools:
+   - Chrome / Edge: `F12` or `Ctrl+Shift+I`
+4. Click the **Network** tab.
+5. Reload the Best Matches page so the requests appear.
+6. In the Network tab, use the filter box and search for:
+   - `graphql`
+7. Look for the request named:
+   - `bestMatchJobsFeed.retrieve`
+8. Click that request once to confirm it is the right one.
+   - It should be a GraphQL request to Upwork's API.
+   - If you look at the request URL or preview, it should clearly relate to the best matches feed.
+9. Right-click the request in the Network list.
+10. Choose:
+   - **Copy** → **Copy as cURL (bash)**
+11. Paste that full command into `upwork_best_matches.curl` in this folder.
 
 The file is ignored by Git and should never be committed.
 
@@ -65,6 +78,77 @@ Default view:
 ```bash
 python3 upwork_job_search.py
 ```
+
+## Detailed auth-refresh walkthrough
+
+If the tool stops working, you usually just need to refresh the local cURL file.
+
+### Step 1: go to the correct Upwork page
+
+Open:
+
+- `https://www.upwork.com/nx/find-work/best-matches`
+
+Make sure you are fully logged in and can see your normal Best Matches feed.
+
+### Step 2: open the browser Network tab
+
+In Chrome or Edge:
+
+- press `F12`
+- or press `Ctrl+Shift+I`
+
+Then click:
+
+- `Network`
+
+### Step 3: reload the page
+
+Reload the Best Matches page while the Network tab is open.
+
+This matters because the request list often only shows traffic captured after DevTools was opened.
+
+### Step 4: filter the request list
+
+Use one of these approaches:
+
+- click the `Fetch/XHR` filter if your browser shows it
+- type `graphql` in the filter box
+
+You are trying to narrow the list to API calls rather than images, fonts, and page assets.
+
+### Step 5: find the right request
+
+Look for the request named:
+
+- `bestMatchJobsFeed.retrieve`
+
+That is the one this tool expects.
+
+Do **not** copy a random page asset, JavaScript file, or unrelated GraphQL request.
+
+### Step 6: copy the request as cURL
+
+Right-click the `bestMatchJobsFeed.retrieve` row and choose:
+
+- `Copy`
+- `Copy as cURL (bash)`
+
+### Step 7: save it locally
+
+Paste the full copied command into:
+
+- `upwork_best_matches.curl`
+
+It should look like a long `curl 'https://www.upwork.com/api/graphql/...` command with lots of headers and cookies.
+
+### Step 8: run the tool again
+
+```bash
+python3 upwork_job_search.py
+```
+
+If the request is fresh, the tool should return jobs again.
 
 This shows:
 - a cross-mode shortlist
@@ -109,6 +193,18 @@ If auth expires, replace `upwork_best_matches.curl` with a fresh browser-exporte
 - `Raw cURL returned HTML instead of JSON`
   - your copied request is stale or Cloudflare challenged it
   - refresh the cURL from DevTools and try again
+
+- `I can’t find bestMatchJobsFeed.retrieve`
+  - make sure you are on the Best Matches page, not a single job page
+  - reload the page with DevTools already open
+  - filter for `graphql` or `Fetch/XHR`
+  - scroll through the request list more carefully; there may be multiple GraphQL calls
+
+- `I copied the wrong thing`
+  - the file should contain one long `curl ...` command
+  - not raw JSON
+  - not headers pasted separately
+  - not browser console output
 
 - `No results returned`
   - the cURL may be invalid
